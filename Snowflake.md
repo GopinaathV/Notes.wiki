@@ -65,6 +65,15 @@ All data in Snowflake tables is automatically divided into micro-partitions, whi
 * Query pruning <br>
 * DML updates 
 
+![alt ><](https://github.com/GopinaathV/Notes/blob/main/img/SNF_Clustering.png)
+
+The table consists of 24 rows stored across 4 micro-partitions, with the rows divided equally between each micro-partition. Within each micro-partition, the data is sorted and stored by column, 
+which enables Snowflake to perform the following actions for queries on the table:
+* First, prune micro-partitions that are not needed for the query.
+* Then, prune by column within the remaining micro-partitions.
+
+For more info on clustering depth - ([refer this](https://docs.snowflake.com/en/user-guide/tables-clustering-micropartitions))
+
 
 
  
