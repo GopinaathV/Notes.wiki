@@ -32,22 +32,25 @@ Snowflake Architecture consist of 3 layers
     > 5. Access control 
 
 ## Caching
- Why caching? \ 
- In cloud data warehousing environments, the cost of operations is a critical factor. Data storage, data transfer, and computational resources all contribute to expenses. Efficient resource usage is essential to keep costs in check. \
-Query performance refers to the time it takes for a query to execute and return results. In traditional DWs, complex queries, especially those involving large datasets, can take a significant amount of time to complete. \
-Caching is like having a fast-access memory for your data. It allows you to store and retrieve frequently accessed data quickly, which can significantly speed up query performance. \ 
-In Snowflake, there are three primary types of caches that enhance query performance:  
-1. Query Result Cache
-   In this cache Snowflake stores the results of previously executed queries, making them readily available for future queries.  
-Conditions: 
-* Data in tables should be unchanged and no modification to the tables used in the query. 
-* Query should syntactically match. Variation like reordering column name, re-clustering, using lower keywords will restrict the use of this cache 
+ Why caching? <br>
+* In cloud data warehousing environments, the cost of operations is a critical factor. Data storage, data transfer, and computational resources all contribute to expenses. Efficient resource usage is essential to keep costs in check. <br>
+* Query performance refers to the time it takes for a query to execute and return results. In traditional DWs, complex queries, especially those involving large datasets, can take a significant amount of time to complete. <br>
+* Caching is like having a fast-access memory for your data. It allows you to store and retrieve frequently accessed data quickly, which can significantly speed up query performance. <br>
 
-2. Metadata Cache
+In Snowflake, there are three primary types of caches that enhance query performance: <br>
+**_1. Query Result Cache_** <br>
+   In this cache Snowflake stores the results of previously executed queries, making them readily available for future queries.  
+**Conditions**: <br>
+   * Data in tables should be unchanged and no modification to the tables used in the query. <br>
+   * Query should syntactically match. Variation like reordering column name, re-clustering, using lower keywords will restrict the use of this cache<br>
+
+**_2. Metadata Cache <br>_**
   Stores the metadata information about tables like DDL, total records, min/max per each column
 
-3. Virtual Warehouse Cache (or Local Disk Cache)
+**_3. Virtual Warehouse Cache (or Local Disk Cache)_** <br>
   Stores data locally at the VW memory space, that is used when same data need to be queried.
+
+![alt ><](https://github.com/GopinaathV/Notes/blob/main/img/SNF_Cache.png)
 
 ## Micro partitions and data pruning
  
