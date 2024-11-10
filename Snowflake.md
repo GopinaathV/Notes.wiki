@@ -53,7 +53,20 @@ In Snowflake, there are three primary types of caches that enhance query perform
 ![alt ><](https://github.com/GopinaathV/Notes/blob/main/img/SNF_Cache.png)
 
 ## Micro partitions and data pruning
- 
+
+All data in Snowflake tables is automatically divided into micro-partitions, which are contiguous units of storage. Each micro-partition contains between 50 MB and 500 MB of uncompressed data. **Groups of rows in tables are mapped into individual micro-partitions, organized in a columnar fashion**. This size and structure allows for extremely granular pruning of very large tables, which can be comprised of millions, or even hundreds of millions, of micro-partitions.
+
+**Advantages of Micro partitions** <br>
+* Unlike static partitions in traditional DB, Snowflake automatically derives the micro partitions.
+* Size of each partition range from 50Mb to 500Mb which can result in faster query performance cuz of faster query pruning.
+* Micro-partitions can overlap in their range of values, which, combined with their uniformly small size, helps prevent skew. 
+
+**Impacts of Micro partitions** <br>
+* Query pruning <br>
+* DML updates 
+
+
+
  
 
 
