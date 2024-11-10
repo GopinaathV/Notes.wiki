@@ -1,5 +1,5 @@
 # Quick Review 
-* Python
+* [Python](https://github.com/GopinaathV/Notes/wiki/Python#python-notes)
 * AWS
 * SQL
 * Snowflake
