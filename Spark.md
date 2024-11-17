@@ -6,10 +6,68 @@
 
 There are three modes available when reading a file in Spark:
 
-* PERMISSIVE : This is the default mode. It attempts to parse all the rows in the file, and if it encounters any malformed data or parsing errors, it sets the problematic fields to null and adds a new column called _corrupt_record to store the entire problematic row as a string.
+* **PERMISSIVE** : This is the default mode. It attempts to parse all the rows in the file, and if it encounters any malformed data or parsing errors, it sets the problematic fields to null and adds a new column called _corrupt_record to store the entire problematic row as a string.
 
-* DROPMALFORMED : This mode drops the rows that contain malformed data or cannot be parsed according to the specified schema. It only includes the rows that can be successfully parsed.
+* **DROPMALFORMED** : This mode drops the rows that contain malformed data or cannot be parsed according to the specified schema. It only includes the rows that can be successfully parsed.
 
-* FAILFAST : This mode throws an exception and fails immediately if it encounters any malformed data or parsing errors in the file. It does not process any further rows after the first encountered error.
+* **FAILFAST** : This mode throws an exception and fails immediately if it encounters any malformed data or parsing errors in the file. It does not process any further rows after the first encountered error.
 
 Specify the desired mode using the mode option when reading a file, such as option("mode", "PERMISSIVE") or option("mode", "FAILFAST"). If the mode option is not explicitly set, it defaults to PERMISSIVE. 
+
+## Tranformations 
+
+Feature | map | flatMap | mapPartitions | explode
+-- | -- | -- | -- | --
+Scope | RDD | RDD | RDD | DataFrame
+Granularity | Element-wise | Element-wise (but flattens) | Partition-wise | Column-wise
+Output Structure | 1-to-1 | 1-to-many | Many-to-many (per partition) | Row-wise (expands array/map)
+Flattening | No | Yes | No | Yes
+Use Case | Simple transformations | Flattening after transformation | Partition-level optimization | Expanding arrays/maps into rows
+
+Choosing the Right Method:
+* **map**: For one-to-one element transformations on RDDs.<br>
+```python
+rdd = spark.sparkContext.parallelize([1, 2, 3, 4])
+result = rdd.map(lambda x: x * 2)
+print(result.collect())  # Output: [2, 4, 6, 8]
+```
+
+* **flatMap**: For transformations producing multiple results per input and needing a flattened RDD.<br>
+```python
+rdd = spark.sparkContext.parallelize(["hello world", "how are you"])
+result = rdd.flatMap(lambda x: x.split(" "))
+print(result.collect()) # Output: ['hello', 'world', 'how', 'are', 'you']
+```
+
+* **mapPartitions**: For partition-level transformations or batch processing in RDDs.
+```python
+rdd = spark.sparkContext.parallelize([1, 2, 3, 4], numSlices=2)
+def process_partition(partition):
+    return [sum(partition)]  # Summing all elements in the partition
+
+result = rdd.mapPartitions(process_partition)
+print(result.collect())  # Output: [3, 7] (partition sums: [1+2, 3+4])
+```
+
+* **explode**: For flattening arrays or maps into rows in DataFrames.
+```python 
+from pyspark.sql.functions import explode
+
+data = [(1, ["a", "b", "c"]), (2, ["x", "y"])]
+df = spark.createDataFrame(data, ["ID", "Letters"])
+
+result = df.withColumn("Letter", explode("Letters"))
+result.show()
+```
+
+
+
+
+
+
+
+
+
+
+
+
