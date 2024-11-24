@@ -61,6 +61,21 @@ result.show()
 ```
 
 
+## File formats
+
+Feature | CSV | Parquet | ORC | Avro
+-- | -- | -- | -- | --
+Data   Structure | Tabular (Row-based) | Columnar | Columnar | Row-based
+Schema   Support | None | Strong | Strong | Strong
+Compression | External (e.g., GZIP) | Built-in, highly efficient | Built-in, highly efficient | Moderate
+Read   Performance | Slow for large data | Fast for columnar queries | Fast, optimized for Hive | Moderate
+Write   Performance | Fast | Slower (due to compression) | Optimized for both | Very fast
+Nested   Data Support | Limited | Yes | Yes | Yes
+Schema   Evolution | No | Limited | Limited | Excellent
+Best Use   Case | Small datasets, exchange | Big data analytics, Spark, BI | Hive, Hadoop-based processing | Streaming, Kafka, serialization
+
+
+
 
 
 
