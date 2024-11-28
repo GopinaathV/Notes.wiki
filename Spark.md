@@ -13,6 +13,19 @@
 ![](https://github.com/GopinaathV/Notes/blob/main/img/SPARK_ClusterMode.png)
 
 
+**SparkContext**
+Introduced in Spark 1.x, SparkContext is the primary entry point to Spark's low-level core functionality <br>
+
+**SparkSession** 
+Introduced in Spark 2.x, SparkSession is the unified entry point for all Spark functionalities, including working with DataFrames, Datasets, and RDDs.<br>
+
+**Practical Notes**:
+SparkSession internally creates a SparkContext: You can access it via spark.sparkContext.<br>
+For new applications, always prefer SparkSession unless you need very low-level RDD manipulation without DataFrames.
+
+
+
+
 
 ### File read and write in spark 
 
