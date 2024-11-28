@@ -2,6 +2,12 @@
 
 ## Catalyst optimiser
 
+### Cluster Managers
+* **Standalone Cluster** - Spark's built-in cluster manager, easy to set up and use for small to medium-sized clusters.
+* **Apache YARN** - The resource manager for the Hadoop ecosystem. Spark can run on YARN alongside other Hadoop applications.
+* **Apache Mesos** - A general-purpose cluster manager that can run different types of distributed applications (not limited to Spark).
+* **Local** - Not a cluster manager per se but a mode where Spark runs on a single machine, using multiple threads
+  
 
 ### Deployment modes
 * **Client Mode**
