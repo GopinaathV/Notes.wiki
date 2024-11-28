@@ -6,10 +6,11 @@
 ### Deployment modes
 * **Client Mode**
  Driver program resides in local machine, so when the local machine is closed the spark job is terminated. Usually used for development and testing the framework. Main disadvantage would be moving data from local machine to worker nodes which can degrade the performance. 
+![](https://github.com/GopinaathV/Notes/blob/main/img/SPARK_ClientMode.png)
 
 * **Cluster Mode**
  Driver program resides in one of cluster nodes, so terminating the session wont stop the spark jobs. Usually used for prd deployment.
-
+![](https://github.com/GopinaathV/Notes/blob/main/img/SPARK_ClusterMode.png)
 
 
 
