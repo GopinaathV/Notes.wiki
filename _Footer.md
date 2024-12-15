@@ -5,4 +5,5 @@
 * https://docs.snowflake.com/en/user-guide/tables-clustering-micropartitions
 ### Spark 
 * https://www.youtube.com/watch?v=wNRjR6Cds5s&list=PL2IsFZBGM_IHCl9zhRVC1EXTomkEp_1zm
+* https://sparkbyexamples.com/
 
