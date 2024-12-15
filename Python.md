@@ -12,8 +12,7 @@
 
 ## Algorithms
 
-* ### Insertion sort 
-  > 
+* Insertion sort  
 * Selection sort
 * Merge sort
 * Quick sort 
