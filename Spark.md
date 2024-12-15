@@ -1,5 +1,3 @@
-## Architecture
-
 ### Workflow 
 ![](https://github.com/GopinaathV/Notes/blob/main/img/SPARK_AQEWorkflow.png)
 
@@ -44,10 +42,8 @@ Modifies the execution plan mid-query without restarting the query.
 Executes the re-optimized plan for better performance.<br>
 **AQE Outputs:**
 A dynamically adjusted execution plan, tailored to the actual data being processed.
-
-## AQE 
-
-### Use Cases
+<br>
+**Use Cases**
 * **Small File and Partition Merging:**
 Combines small shuffle partitions into fewer, larger partitions for efficient execution.<br>
 * **Skewed Data Handling:**
@@ -57,8 +53,7 @@ Optimizes join strategies dynamically to avoid expensive operations like shuffle
 * **Dynamic Aggregation:**
 Adjusts aggregation methods based on actual data size and distribution.<br>
 
-
-### Key Steps in AQE Small File Optimization
+**Key Steps in AQE Small File Optimization**
 * **Detect Small Files**:
 Spark detects partitions that are smaller than a specified size (controlled by spark.sql.adaptive.advisoryPartitionSizeInBytes, default: 64 MB).
 * **Merge Partitions**:
@@ -131,7 +126,7 @@ There are three modes available when reading a file in Spark:
 
 Specify the desired mode using the mode option when reading a file, such as option("mode", "PERMISSIVE") or option("mode", "FAILFAST"). If the mode option is not explicitly set, it defaults to PERMISSIVE. 
 
-## Tranformations 
+### Tranformations 
 
 Feature | map | flatMap | mapPartitions | explode
 -- | -- | -- | -- | --
@@ -178,7 +173,7 @@ result.show()
 ```
 
 
-## File formats
+### File formats
 
 Feature | CSV | Parquet | ORC | Avro
 -- | -- | -- | -- | --
