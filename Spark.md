@@ -42,7 +42,7 @@ Modifies the execution plan mid-query without restarting the query.
 Executes the re-optimized plan for better performance.<br>
 **AQE Outputs:**
 A dynamically adjusted execution plan, tailored to the actual data being processed.
-<br>
+
 **Use Cases**
 * **Small File and Partition Merging:**
 Combines small shuffle partitions into fewer, larger partitions for efficient execution.<br>
