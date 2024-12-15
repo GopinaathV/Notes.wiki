@@ -1,5 +1,21 @@
 ## Architecture
 
+## AQE 
+
+### Key Steps in AQE Small File Optimization
+* **Detect Small Files**:
+Spark detects partitions that are smaller than a specified size (controlled by spark.sql.adaptive.advisoryPartitionSizeInBytes, default: 64 MB).
+* **Merge Partitions**:
+AQE merges these small files or partitions into larger ones to meet or approach the advisory size.
+* **Execute the Optimized Plan**:
+After merging, Spark executes the new optimized query plan with fewer partitions.
+
+* Example <br>
+**Without AQE (many small partitions):**<br>
+10 files -> 10 partitions -> 10 tasks<br>
+**With AQE (merged partitions):**<br>
+10 files -> 1 partition -> 1 task
+
 ## Catalyst optimiser
 
 ### Cluster Managers
@@ -29,8 +45,14 @@ Introduced in Spark 2.x, SparkSession is the unified entry point for all Spark f
 SparkSession internally creates a SparkContext: You can access it via spark.sparkContext.<br>
 For new applications, always prefer SparkSession unless you need very low-level RDD manipulation without DataFrames.
 
+### Broadcast 
+While Broadcasting the variable/dataframe will be broadcasted to the executors which minimize the I/O operation.
+* During the join, each executor processes its partitions of the larger DataFrame and directly references the in-memory broadcasted smaller DataFrame, avoiding any additional network or disk I/O.
 
-
+### Benefits of Broadcasting:
+* No Shuffle: Spark avoids expensive data shuffling.
+* Faster Joins: Executors directly use the in-memory broadcasted dataset.
+* Lower Latency: Significant performance improvement for joins with small lookup datasets.
 
 
 ### File read and write in spark 
