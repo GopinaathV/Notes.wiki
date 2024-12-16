@@ -195,11 +195,15 @@ Best Use   Case | Small datasets, exchange | Big data analytics, Spark, BI | Hiv
    * Time Travel
    * Performs DML operations on data stored
 * Delta table uses feature like z-ordering and liquid clustering inorder to improve the performance for the querying the data
-     * **Optimize ** - Merge multiple small files into larger ones and perform z-ordering
+     * **Optimize** - Merge multiple small files into larger ones and perform z-ordering
           * **Z-ordering** - Partitioning data based on high cardinality column. <br> 
      > For eg. Partitioning Employee data based on Employee_id. In this if normal partition is done it'll create multiple partitions which might cause small file issues. But z-ordering solves this issue by grouping the data  based on size and the column.
-     * **Liquid Clustering** - Used for repartitioning the incremental records on the correct partitions.(**ADV OVER Z-ordering - No need to rewrite the data **)
+     * **Liquid Clustering** - Used for repartitioning the incremental records on the correct partitions.(**ADV OVER Z-ordering - No need to rewrite the data**)
      * **Vacuum** - Removes physical files that are no longer referenced in the Delta Table metadata.
+
+
+**Delta Live Tables** - Delta Live Tables is a managed service by Databricks designed to simplify the building, monitoring, and maintenance of data pipelines. **(Main Adv - Automate complex data pipelines and to detect incremental records)**
+
 
 ### Schema Enforcement Vs Schema Evolution
 **Aspect** | **Schema Enforcement** | **Schema Evolution**
