@@ -198,9 +198,10 @@ Best Use   Case | Small datasets, exchange | Big data analytics, Spark, BI | Hiv
      * **Z-ordering** - Partitioning data based on high cardinality column. <br> 
      > For eg. Partitioning Employee data based on Employee_id. In this if normal partition is done it'll create multiple partitions which might cause small file issues. But z-ordering solves this issue by grouping the data  based on size and the column.
      * **Liquid Clustering** - Used for repartitioning the incremental records on the correct partitions.
-     
+     * **Vacuum** - Removes physical files that are no longer referenced in the Delta Table metadata.
+
 ### Schema Enforcement Vs Schema Evolution
-**Aspect | Schema Enforcement | Schema Evolution**
+**Aspect** | **Schema Enforcement** | **Schema Evolution**
 -- | -- | --
 **Definition** | Ensures data adheres to the existing schema. | Modifies the schema to accommodate new data.
 **Default Behavior** | Enabled by default. | Must be explicitly enabled (mergeSchema).
