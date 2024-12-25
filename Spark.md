@@ -234,6 +234,9 @@ Best Use   Case | Small datasets, exchange | Big data analytics, Spark, BI | Hiv
 **When to Use** | When schema is static or rarely changes. | When schema changes (e.g., adding new columns).
 **Error Handling** | Throws an error if the schema doesn't match. | Adjusts the schema to match the data (if enabled).
 
+### Memory allocation
+![](https://github.com/GopinaathV/Notes/blob/main/img/SPARK_Memory.png)
+
  
 
   
