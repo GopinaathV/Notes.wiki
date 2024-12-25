@@ -1,3 +1,23 @@
+### Spark Job execution 
+**1. Job Submission:**
+ - The user submits a Spark application using the SparkContext in the driver program.
+
+**2. DAG Construction:**
+ - The driver builds a logical Directed Acyclic Graph (DAG) of stages representing transformations and actions.
+
+**3. Task Scheduling:**
+ - The DAG is divided into smaller sets of tasks, which are then submitted to the cluster manager.
+
+**4. Task Execution:**
+ - The cluster manager allocates resources and schedules the tasks on available executors.
+ - Executors perform the tasks assigned to them, which may involve reading data from a data source, performing computations, and storing intermediate results.
+
+**5. Result Collection:**
+ - Executors send the results of their computations back to the driver.
+ - The driver program consolidates these results and performs any final actions required.
+
+
+
 ### Workflow 
 ![](https://github.com/GopinaathV/Notes/blob/main/img/SPARK_AQEWorkflow.png)
 
