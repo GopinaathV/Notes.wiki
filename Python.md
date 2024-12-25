@@ -1,16 +1,70 @@
+### Memory Types
+* **Stack Memory**
+     * Used for storing function calls, local variables, and control flow.
+     * Objects declared on stack memory are cleaned up once the function return.
+                    
+* **Heap Memory** 
+     * Used for storing all Python objects (e.g., lists, dictionaries, custom objects).
+     * Dynamic memory - Holds object for defined lifetime.
+
+### Memory management Techniques
+* **Reference Counter**
+      *Python keep track of reference to each objects.
+      * Whenever a object is created or initialized the reference to the object will be 1. If same object is referenced it increases the counter (which will be very usable incase of immutable data structures).
+      * When reference to object is reduced to 0 then the space occupied by the object is cleared.  
+
+* **Garbage Collector**
+     * Used to deallocate memory occupied which cant be freed up by reference counter. Specifically used for circular references.
+     * It periodically runs a mark-and-sweep algorithm to identify and clean up unused objects.
+```Python
+# Example for Circular referencing
+class Node:
+    def __init__(self, value):
+        self.value = value
+        self.ref = None
+
+# Create a circular reference
+a = Node(1)
+b = Node(2)
+a.ref = b
+b.ref = a
+
+del a  # Decreases reference count of 'a' but 'b.ref' still references 'a'
+del b  # Decreases reference count of 'b' but 'a.ref' still references 'b'
+
+# Both 'a' and 'b' are unreachable but not deallocated due to the circular reference.
+# The garbage collector will eventually detect and clean this up.
+import gc
+gc.collect()  # Manually trigger garbage collection
+```
+
+* **Memory Pools**
+    * Python uses memory pools to manage small objects (objects less than 512 bytes).
+    * For these objects, Python employs a custom memory allocator called pymalloc, which reduces overhead and fragmentation.
+
+
+
 ### Shallow vs Deep Copy
 
-* **Shallow Copy** - Creates a new object but doesn't recusively copy data instead references to original objects
+* **Shallow Copy** - Creates a new object but doesn't recursively copy data instead references to original objects
 
-* **Deep Copy** - Creates a new object and recusively copy data from the original object, works as an independent duplicate data 
+* **Deep Copy** - Creates a new object and recursively copy data from the original object, works as an independent duplicate data 
 
 **When to Use Which?** <br>
 * Shallow Copy: Use when the object is simple, or you don't need to modify nested objects.
 * Deep Copy: Use when the object has nested, mutable objects, and you require full independence between copies.
 
+### List vs Tuple vs Set vs Dict
 
+  |**List** | **Tuple** | **Set** | **Dictionary**
+-- | -- | -- | -- | --
+**Mutualable** | Yes | No | Yes | Yes
+**Ordered** | No | No | Yes | No
+**Memory management** | The   storage is allocated in a contiguous block of memory, and if the list grows   beyond the current capacity, a new, larger block is allocated, and the   existing data is copied over. | Fixed memory is   allocated so no need for resizing | Uses a hash table to   store the value | Uses a hash table to   store the value
+**Memory usage** | High(cuz of resizing) | Low(cuz of fixed   size) | High(cuz of resizing) | High(cuz of resizing)
+**Duplicates** | Yes | Yes | Not allowed | wrt to keys not   allowed
 
-## Algorithms
+### Algorithms
 
 * Insertion sort  
 * Selection sort
@@ -18,7 +72,7 @@
 * Quick sort 
 * Bubble sort
 
-## Data Structures
+### Data Structures
 * Linked List 
 * Stack 
 * Queue
