@@ -8,5 +8,5 @@
 * https://sparkbyexamples.com/
 * https://youtu.be/sXL1qgrPysg?feature=shared
 ### Kafka and Spark Streaming 
-Spark Streaming - Stream Processing in Lakehouse - PySpark(Udemy)
+* Spark Streaming - Stream Processing in Lakehouse - PySpark(Udemy)
 
