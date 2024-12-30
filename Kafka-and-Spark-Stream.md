@@ -1,3 +1,8 @@
+## Kafka
+
+
+
+
 ## Spark Streaming
 
 ### **Problems in Batch for Streaming application**
