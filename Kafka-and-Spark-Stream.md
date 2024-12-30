@@ -5,6 +5,8 @@
 * **Workflow** - To schedule a job for continuous listening.
 * **Incremental processing** - Batch job scans the historical everytime which can cause performace+cost overhead. This can be mitigated in using Spark streaming checkpoints.
 
+![](https://github.com/GopinaathV/Notes/blob/main/img/SPARK_STREAM_Architecture.jpeg)
+
 ### **Execution Flow in Structured Streaming:**
 1. **Stream Source**: Data from a streaming source (e.g., Kafka, file system, socket) is continuously ingested.
 
