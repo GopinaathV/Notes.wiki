@@ -54,6 +54,26 @@ gc.collect()  # Manually trigger garbage collection
 * Shallow Copy: Use when the object is simple, or you don't need to modify nested objects.
 * Deep Copy: Use when the object has nested, mutable objects, and you require full independence between copies.
 
+### Generators
+Generators are a special type of iterable in Python that allow you to yield values one at a time using the yield keyword. Unlike lists, which compute and store all elements in memory at once, generators produce values on demand, thus making them memory-efficient.
+
+```python
+# Generating squares of numbers using a list
+squares = [x**2 for x in range(10**6)]  # Consumes significant memory
+print(squares[:5])  # Access first 5 elements
+
+# Generating squares of numbers using a generator
+def generate_squares(n):
+    for x in range(n):
+        yield x**2
+
+squares_gen = generate_squares(10**6)  # Memory efficient
+for i, square in enumerate(squares_gen):
+    if i < 5:  # Print the first 5 elements
+        print(square)
+
+```
+
 ### List vs Tuple vs Set vs Dict
 
   |**List** | **Tuple** | **Set** | **Dictionary**
