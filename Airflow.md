@@ -38,3 +38,6 @@ Hooks are used to connect and interact with external services like databases, cl
 ### Pools
 Pools limit the number of concurrent tasks running across the entire Airflow environment. This helps manage resource consumption and prevents overload.
 
+### Variables 
+Shared key-pair values that can be used across different DAGs
+
