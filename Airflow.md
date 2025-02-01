@@ -1,41 +1,40 @@
 Apache Airflow is an orchestrating tool for managing complex data pipelines. It is used for scheduling, monitoring data pipelines. 
 
 ### Key components
-    * DAG - Directed Acyclic Graph - DAG is collection of tasks and their dependencies. DAG are sequential and non cyclic in executing the tasks.
-    * Scheduler - Responsible for trigger the DAG at scheduled time. Continuously monitors metadata table to determine which task to trigger 
-    * Metadata - Stores the DAG and task details like schedule time, task status and task details. By default use Sqllite3 but on prd better to use some other DB like Postgres, Mysql
-    * Executor - Component that actually runs the tasks. It takes tasks from the queue and runs them either locally or on a distributed system.
-    * UI - Used to monitor and manage DAGs/Tasks by the users manually
+* **DAG** - Directed Acyclic Graph - DAG is collection of tasks and their dependencies. DAG are sequential and non cyclic in executing the tasks.
+* **Scheduler** - Responsible for trigger the DAG at scheduled time. Continuously monitors metadata table to determine which task to trigger 
+* **Metadata** - Stores the DAG and task details like schedule time, task status and task details. By default use Sqllite3 but on prd better to use some other DB like Postgres, Mysql
+* **Executor** - Component that actually runs the tasks. It takes tasks from the queue and runs them either locally or on a distributed system.
+* **UI** - Used to monitor and manage DAGs/Tasks by the users manually. Views provided in Airflow UI - Tree,Gantt,Graph
 ### Workflow
-    1. Developer defines the DAG based on data pipeline
-    2. Once DAGs are created the scheduler runs triggers the DAG on worker nodes
-    3. Workers completes the assigned tasks and updates states on metadata DB
+1. Developer defines the DAG based on data pipeline
+2. Once DAGs are created the scheduler runs triggers the DAG on worker nodes
+3. Workers completes the assigned tasks and updates states on metadata DB
   
- 
 ### Types Executors
-     * Local - 
-     * Sequential -
-     * Celery - 
+* **Local** - Runs on host machine with parallelly running tasks
+* **Sequential** - Runs one task at a time. Usually used for testing 
+* **Celery** - Uses multiple node clusters to run the tasks. While using celery executor queuing service is used (RabbitMQ/Redis) to facilitate interactions between scheduler and metadata.
 
-### Views in Airflow
-    * Tree - 
-    * Graph - 
-    * Gantt - 
 
-### Dags
-
-### Operators
-   * Sensor - 
-   * Action -
-   * 
+### Operators 
+Operators can be viewed as a building blocks of a DAG. Operator describes what a particular task does.
+* **Sensor** - Used to waiting for specific events like a file watcher.
+* **Action** - Used to perform some bash,sql or python operation
+* **Transfer** - Used to transfer a file/data from one system to another
 
 ### Subdags
+SubDAGs allow you to create reusable, modular DAG components within a larger DAG. They help in managing complex workflows by breaking them into smaller, more manageable sub-workflows.
 
 ### Xcoms 
-
+Xcom - cross communication. Mainly used to share data between two different tasks. Data is stored in a key-value on metadata DB. 
+ 
 ### Backfill and catchup
+Used to catchup historical DAG runs. 
 
 ### Hooks
+Hooks are used to connect and interact with external services like databases, cloud storage, APIs, and more.
 
 ### Pools
+Pools limit the number of concurrent tasks running across the entire Airflow environment. This helps manage resource consumption and prevents overload.
 
