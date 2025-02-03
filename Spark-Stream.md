@@ -1,7 +1,3 @@
-## Kafka
-
-
-
 
 ## Spark Streaming
 
