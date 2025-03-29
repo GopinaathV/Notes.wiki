@@ -7,6 +7,19 @@
 
 * **Durability**: Once a transaction is committed, its changes are permanent, even in the event of a system failure. This means that the results of the transaction are stored securely and will not be undone.
 
+### Normalisation
+
+![image](https://github.com/user-attachments/assets/e1f3ae4f-f4f0-403a-b12e-ced20273af51)
+
+
+* **1NF**
+* **2NF**
+* **3NF**
+* **3.5NF**
+* **4NF**
+* **5NF**
+
+
 ### Log in Database
 * A log is a sequence of records that document the operations performed during database transactions. 
 * Logs are stored in a log file for each transaction, providing a mechanism to recover data in the event of a failure. 
