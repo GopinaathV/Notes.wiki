@@ -11,13 +11,54 @@
 
 ![image](https://github.com/user-attachments/assets/e1f3ae4f-f4f0-403a-b12e-ced20273af51)
 
+Key vs Non-key attributes
+Key - Value that can uniquely identify an record. Either can be primary or composite key
+Non-Key - Value that adds value to the key attributes. Eg-Name,Age
 
-* **1NF**
-* **2NF**
-* **3NF**
-* **3.5NF**
-* **4NF**
-* **5NF**
+Determinant - Attribute or set of attributes that helps in finding another attribute/value.
+Using Name + Department we can get Salary value
+Eg - Primary key, Composite key
+
+
+* **1NF** - Ensures atomic values <br>
+Rules:
+    * All columns should be atomic values
+    * Each column should contain values of single data type
+    * Each record shoulld be unique
+
+* **2NF** - Removes partial dependency <br>
+A table is in 2NF if:
+     * Should be in 1NF
+     * All non-key attributes must depend on the entire primary key, not just part of it.
+![image](https://github.com/user-attachments/assets/af81a53d-7b39-47b7-a43a-9681a8e80c19)
+![image](https://github.com/user-attachments/assets/497751b2-5f3d-4239-bde6-1a175a8f53b7)
+
+* **3NF** - Removes transitive dependency <br>
+Rules:
+     * Should be in 2NF
+     * No transitive dependency (non-key attribute should be dependant on only primary key)
+![image](https://github.com/user-attachments/assets/40a20454-3df2-4a57-9b8a-63cfa186a65d)
+![image](https://github.com/user-attachments/assets/68614f00-c963-499c-9df4-686350624e0c)
+
+
+* **3.5NF** - Boyce-Codd Normal Form <br>
+   Handle cases where 3NF still allows anomalies due to overlapping candidate keys.
+Rules:
+    * Must be in 3NF.
+    * Every determinant must be a candidate key.
+![image](https://github.com/user-attachments/assets/c22dbf26-7337-45ab-8d23-c0cb18efaa82)
+![image](https://github.com/user-attachments/assets/e3ce5955-09e3-4382-bc96-e51c84783ee5)
+
+
+* **4NF** - Remove independent multi-valued dependency
+Rules:
+   * Must be in BCNF.
+   * No multi-valued dependencies (MVD)
+![image](https://github.com/user-attachments/assets/48d3e50b-0e2b-42a8-a70b-c256cda35b88)
+
+
+* **5NF** - Handle join dependency
+
 
 
 ### Log in Database
