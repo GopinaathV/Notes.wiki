@@ -3,6 +3,7 @@
 * https://www.beyondkey.com/blog/snowflake-caching/#:~:text=In%20Snowflake%2C%20there%20are%20three,Cache%20(or%20Local%20Disk%20Cache)
 * https://docs.snowflake.com/en/user-guide/intro-key-concepts
 * https://docs.snowflake.com/en/user-guide/tables-clustering-micropartitions
+* https://www.youtube.com/watch?v=UNBysn1M9Vg
 ### Spark 
 * https://www.youtube.com/watch?v=wNRjR6Cds5s&list=PL2IsFZBGM_IHCl9zhRVC1EXTomkEp_1zm
 * https://sparkbyexamples.com/
