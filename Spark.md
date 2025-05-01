@@ -197,18 +197,19 @@ result.show()
 * Launches a duplicate copy (speculative task) of the slow task on a different worker node.
 * Accepts the result from the first task to finish (original or speculative) and kills the other.
 
-** Benefits **:<Br>
+**Benefits**:<Br>
 
 Potentially improves job performance by restarting slow tasks on potentially healthier nodes.
 <BR>
-** Limitations **
+**Limitations**
 * Only effective if the slowness is due to worker node issues (hardware problems, overload).
 * Doesn’t address slowness caused by data skew or insufficient memory.
 * Introduces additional overhead due to running speculative tasks.
 
-** On-Heap memory ** - 
+**On-Heap memory** - 
 On-Heap memory is managed by the JVM and is used to store Resilient Distributed Datasets (RDDs). When you first load data into Py Spark, it’s stored in On-Heap memory as an RDD.
-** Off-Heap Memory ** - 
+<br>
+**Off-Heap Memory** - 
 Off-Heap memory, on the other hand, is managed by the operating system and is used for caching and storing serialized data. If you want to cache that RDD for faster access later, Py Spark will move it to Off-Heap memory.
 
 
