@@ -191,7 +191,39 @@ df = spark.createDataFrame(data, ["ID", "Letters"])
 result = df.withColumn("Letter", explode("Letters"))
 result.show()
 ```
+### Speculative Execution 
 
+* Automatically identifies slow-running tasks in a stage.
+* Launches a duplicate copy (speculative task) of the slow task on a different worker node.
+* Accepts the result from the first task to finish (original or speculative) and kills the other.
+
+** Benefits **:<Br>
+
+Potentially improves job performance by restarting slow tasks on potentially healthier nodes.
+<BR>
+** Limitations **
+* Only effective if the slowness is due to worker node issues (hardware problems, overload).
+* Doesn’t address slowness caused by data skew or insufficient memory.
+* Introduces additional overhead due to running speculative tasks.
+
+** On-Heap memory ** - 
+On-Heap memory is managed by the JVM and is used to store Resilient Distributed Datasets (RDDs). When you first load data into Py Spark, it’s stored in On-Heap memory as an RDD.
+** Off-Heap Memory ** - 
+Off-Heap memory, on the other hand, is managed by the operating system and is used for caching and storing serialized data. If you want to cache that RDD for faster access later, Py Spark will move it to Off-Heap memory.
+
+
+### Static Resource Allocation 
+
+* In static resource allocation, the resources are pre-allocated to the Spark application before it starts running. The amount of resources is fixed and cannot be changed during runtime. It means that if the Spark application requires more resources than what was allocated, it will result in longer execution times or even failure of the job.
+
+* Static resource allocation is suitable for scenarios where the resource requirements of the Spark application are known in advance and the workload is consistent throughout the job.
+
+
+### Dynamic Resource Allocation
+
+* In dynamic resource allocation, the resources are allocated to the Spark application on an as-needed basis during runtime. The allocation is adjusted dynamically based on the workload and usage patterns of the application. This allows for better resource utilization and can help avoid underutilization or overutilization of resources.
+
+* Dynamic resource allocation is suitable for scenarios where the resource requirements of the Spark application are unknown or variable, and the workload is not consistent throughout the job.
 
 ### File formats
 
