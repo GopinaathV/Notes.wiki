@@ -251,6 +251,10 @@ SELECT * FROM orders_stream;
 
 ---
 
+**Directory Tables** - in Snowflake are **special tables** that represent a list of files located in a specific external stage or cloud storage location (e.g., S3, Azure Blob, Google Cloud Storage).
+
+---
+
 ## ⏱️ Tasks in Snowflake
 
 ### 🧠 What is a Task?
