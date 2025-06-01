@@ -254,6 +254,8 @@ Best Use   Case | Small datasets, exchange | Big data analytics, Spark, BI | Hiv
      * **Liquid Clustering** - Used for repartitioning the incremental records on the correct partitions.(**ADV OVER Z-ordering - No need to rewrite the data**)
      * **Vacuum** - Removes physical files that are no longer referenced in the Delta Table metadata.
 
+### Delta vs Iceberg vs Hudi
+[Delta vs iceberg vs Hudi](https://www.onehouse.ai/blog/apache-hudi-vs-delta-lake-vs-apache-iceberg-lakehouse-feature-comparison)
 
 **Delta Live Tables** - Delta Live Tables is a managed service by Databricks designed to simplify the building, monitoring, and maintenance of data pipelines. **(Main Adv - Automate complex data pipelines and to detect incremental records)**
 
@@ -269,6 +271,8 @@ Best Use   Case | Small datasets, exchange | Big data analytics, Spark, BI | Hiv
 
 ### Memory allocation
 ![](https://github.com/GopinaathV/Notes/blob/main/img/SPARK_Memory.png)
+
+
 
  
 
