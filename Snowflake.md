@@ -74,6 +74,16 @@ which enables Snowflake to perform the following actions for queries on the tabl
 
 For more info on clustering depth - ([refer this](https://docs.snowflake.com/en/user-guide/tables-clustering-micropartitions))
 
+### Snowpipe
+
+### Streams
+
+### Tasks
+
+### Dynamic tables
+
+
+
 
 
  
