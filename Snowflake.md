@@ -364,13 +364,16 @@ graph TD
 
 ```mermaid
 graph TD
-  A[Raw Table] --> B[Dynamic Table (Stage 1)]
-  B --> C[Dynamic Table (Stage 2)]
-  C --> D[Business Table / Dashboard]
+  A[Raw Table] --> B[Dynamic Table Stage 1]
+  B --> C[Dynamic Table Stage 2]
+  C --> D[Business Table or Dashboard]
 
   style A fill:#f9f,stroke:#333,stroke-width:1px
+  style B fill:#ddf,stroke:#333,stroke-width:1px
+  style C fill:#ddf,stroke:#333,stroke-width:1px
   style D fill:#bff,stroke:#333,stroke-width:1px
 ```
+
 
 - You define **pipeline stages** using dynamic tables.
 - Snowflake manages the **state, refresh, and dependencies**.
