@@ -84,6 +84,8 @@ for i, square in enumerate(squares_gen):
 **Memory usage** | High(cuz of resizing) | Low(cuz of fixed   size) | High(cuz of resizing) | High(cuz of resizing)
 **Duplicates** | Yes | Yes | Not allowed | wrt to keys not   allowed
 
+### Time complexity comparison
+
 | Data Structure | Insertion | Deletion | Search |
 | :-- | :-- | :-- | :-- |
 | List (Array) | O(1)O(1) (end), O(n)O(n) (anywhere) | O(1)O(1) (end), O(n)O(n) (anywhere) | O(n)O(n) |
@@ -91,6 +93,7 @@ for i, square in enumerate(squares_gen):
 | Set | O(1)O(1) (avg.), O(n)O(n) (worst) | O(1)O(1) (avg.), O(n)O(n) (worst) | O(1)O(1) (avg.), O(n)O(n) (worst) |
 | Dict | O(1)O(1) (avg.), O(n)O(n) (worst) | O(1)O(1) (avg.), O(n)O(n) (worst) | O(1)O(1) (avg.), O(n)O(n) (worst) |
 
+### Time complexity comparison(Sort)
 
 | Algorithm | Best Time | Average Time | Worst Time | Space Complexity |
 | :-- | :-- | :-- | :-- | :-- |
@@ -101,6 +104,7 @@ for i, square in enumerate(squares_gen):
 | Quick Sort | O(nlog⁡n)O(n \log n) | O(nlog⁡n)O(n \log n) | O(n2)O(n^2) | O(log⁡n)O(\log n) |
 | Heap Sort | O(nlog⁡n)O(n \log n) | O(nlog⁡n)O(n \log n) | O(nlog⁡n)O(n \log n) | O(1)O(1) |
 
+### Time complexity comparison(Search)
 | Algorithm | Best Time | Average Time | Worst Time | Space Complexity |
 | :-- | :-- | :-- | :-- | :-- |
 | Linear Search | O(1)O(1) | O(n)O(n) | O(n)O(n) | O(1)O(1) |
