@@ -84,6 +84,30 @@ for i, square in enumerate(squares_gen):
 **Memory usage** | High(cuz of resizing) | Low(cuz of fixed   size) | High(cuz of resizing) | High(cuz of resizing)
 **Duplicates** | Yes | Yes | Not allowed | wrt to keys not   allowed
 
+| Data Structure | Insertion | Deletion | Search |
+| :-- | :-- | :-- | :-- |
+| List (Array) | O(1)O(1) (end), O(n)O(n) (anywhere) | O(1)O(1) (end), O(n)O(n) (anywhere) | O(n)O(n) |
+| Tuple | Not applicable | Not applicable | O(n)O(n) |
+| Set | O(1)O(1) (avg.), O(n)O(n) (worst) | O(1)O(1) (avg.), O(n)O(n) (worst) | O(1)O(1) (avg.), O(n)O(n) (worst) |
+| Dict | O(1)O(1) (avg.), O(n)O(n) (worst) | O(1)O(1) (avg.), O(n)O(n) (worst) | O(1)O(1) (avg.), O(n)O(n) (worst) |
+
+
+| Algorithm | Best Time | Average Time | Worst Time | Space Complexity |
+| :-- | :-- | :-- | :-- | :-- |
+| Bubble Sort | O(n)O(n) | O(n2)O(n^2) | O(n2)O(n^2) | O(1)O(1) |
+| Selection Sort | O(n2)O(n^2) | O(n2)O(n^2) | O(n2)O(n^2) | O(1)O(1) |
+| Insertion Sort | O(n)O(n) | O(n2)O(n^2) | O(n2)O(n^2) | O(1)O(1) |
+| Merge Sort | O(nlog⁡n)O(n \log n) | O(nlog⁡n)O(n \log n) | O(nlog⁡n)O(n \log n) | O(n)O(n) |
+| Quick Sort | O(nlog⁡n)O(n \log n) | O(nlog⁡n)O(n \log n) | O(n2)O(n^2) | O(log⁡n)O(\log n) |
+| Heap Sort | O(nlog⁡n)O(n \log n) | O(nlog⁡n)O(n \log n) | O(nlog⁡n)O(n \log n) | O(1)O(1) |
+
+| Algorithm | Best Time | Average Time | Worst Time | Space Complexity |
+| :-- | :-- | :-- | :-- | :-- |
+| Linear Search | O(1)O(1) | O(n)O(n) | O(n)O(n) | O(1)O(1) |
+| Binary Search | O(1)O(1) | O(log⁡n)O(\log n) | O(log⁡n)O(\log n) | O(1)O(1) |
+| Interpolation Search | O(1)O(1) | O(log⁡log⁡n)O(\log \log n) | O(n)O(n) | O(1)O(1) |
+
+
 ### Algorithms
 
 * Insertion sort  
