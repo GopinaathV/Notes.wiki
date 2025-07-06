@@ -337,6 +337,9 @@ Merge-On-Read optimizes write performance by storing updates as delta logs rathe
 
 
 
+![image](https://github.com/user-attachments/assets/f6806505-dc94-413e-b505-62c7aadafe22)
+
+
  
 
   
