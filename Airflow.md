@@ -41,3 +41,19 @@ Pools limit the number of concurrent tasks running across the entire Airflow env
 ### Variables 
 Shared key-pair values that can be used across different DAGs
 
+### Notifcation on Success/Failure State
+| Approach | Configuration |
+| :-- | :-- |
+| Use global email settings | Set smtp settings in airflow.cfg. |
+| Task/DAG-level email alerts | Use email, email_on_failure, email_on_retry. |
+| Custom failure behavior | Use on_failure_callback for more control. |
+
+
+| Feature | Configuration |
+| :-- | :-- |
+| Email on success (global) | Set email_on_success=True in default_args. |
+| Email on success (specific) | Configure email_on_success at the task level. |
+| Custom success emails | Use on_success_callback for custom actions. |
+
+
+
