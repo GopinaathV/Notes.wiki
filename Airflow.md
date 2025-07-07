@@ -32,6 +32,19 @@ Xcom - cross communication. Mainly used to share data between two different task
 ### Backfill and catchup
 Used to catchup historical DAG runs. 
 
+
+### **Use Backfill**
+- **When to Use**: When you want to reprocess specific historical data only for a defined range.
+- **Example**: Manually backfilling missing data from **January 1, 2023**, to **January 5, 2023**, only.
+
+---
+
+### **Use Catchup**
+- **When to Use**: When enabling a DAG that has a start date earlier than the current date.
+- **Example**: A DAG runs daily, was paused for **2 weeks**, and needs to process all missed executions.
+
+---
+
 ### Hooks
 Hooks are used to connect and interact with external services like databases, cloud storage, APIs, and more.
 
