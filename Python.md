@@ -74,6 +74,12 @@ for i, square in enumerate(squares_gen):
 
 ```
 
+### Yield vs Return
+* **Yield:** is used in generator functions to provide a sequence of values over time. When yield is executed, it pauses the function, returns the current value and retains the state of the function. This allows the function to continue from the same point when called again, making it ideal for generating large or complex sequences efficiently.
+* **Return:** on the other hand, is used to exit a function and return a final value. Once return is executed, the function is terminated immediately, and no state is retained. This is suitable for cases where a single result is needed from a function.
+
+
+
 ### List vs Tuple vs Set vs Dict
 
   |**List** | **Tuple** | **Set** | **Dictionary**
