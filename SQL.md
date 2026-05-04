@@ -1,11 +1,36 @@
 ### ACID Properties
-* **Atomicity**: Ensures that each database transaction is treated as a single, indivisible unit, which either completes fully or does not happen at all. If any part of the transaction fails, the entire transaction is rolled back, maintaining the database's integrity.​
 
-* **Consistency**: Guarantees that a transaction transforms the database from one valid state to another valid state, adhering to all predefined rules, constraints, and cascades. This ensures that the database remains accurate and reliable before and after the transaction.​
+### 1. Atomicity
+**Definition:**  
+A transaction is all-or-nothing. If any part fails, the whole transaction fails and the database is left unchanged.
 
-* **Isolation**: Ensures that concurrent transactions operate independently, without interference. Each transaction's intermediate operations are invisible to other transactions, preventing data anomalies and ensuring that transactions appear to execute sequentially.​
+**Example:**  
+Suppose you are transferring \$100 from Account A to Account B:
+- Step 1: Deduct \$100 from Account A.
+- Step 2: Add \$100 to Account B.
 
-* **Durability**: Once a transaction is committed, its changes are permanent, even in the event of a system failure. This means that the results of the transaction are stored securely and will not be undone.
+If Step 1 succeeds but Step 2 fails (e.g., due to a system crash), the database will roll back Step 1, so no money is lost or created. The transfer either happens completely or not at all.
+
+### 2. Consistency
+**Definition:**  
+A transaction must bring the database from one valid state to another, maintaining all rules (like constraints).
+
+**Example:**  
+If a rule says that an account balance cannot be negative, the database will not allow a transaction that would result in a negative balance. If you try to withdraw more money than is available, the transaction will fail, keeping the database consistent.
+
+### 3. Isolation
+**Definition:**  
+Transactions are isolated from each other. The intermediate state of a transaction is invisible to other transactions.
+
+**Example:**  
+If two people try to transfer money from the same account at the same time, each transaction will be isolated. One transaction will complete before the other starts, so the account balance remains accurate and there are no conflicts.
+
+### 4. Durability
+**Definition:**  
+Once a transaction is committed, it will remain so, even if there is a system failure.
+
+**Example:**  
+After you transfer money and receive a confirmation, the changes are saved permanently. Even if the database crashes immediately after, the transfer will not be lost and will be reflected when the system is back up.
 
 ### Normalisation
 
