@@ -84,6 +84,7 @@ Rules:
 
 * **5NF** - Handle join dependency
 
+<img width="1860" height="1030" alt="image" src="https://github.com/user-attachments/assets/2228f43c-0f79-4785-bdec-94eadb9e90b0" />
 
 
 ### Log in Database
