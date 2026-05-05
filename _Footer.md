@@ -13,5 +13,6 @@
 ### SQL
 * https://www.youtube.com/playlist?list=PLliXPok7ZonnALnedG5doBOSCXlU14yJF
 * https://youtu.be/GFQaEYEc8_8?si=qwX3rGccDNKMg2Kc
+* https://www.geeksforgeeks.org/dbms/types-of-keys-in-relational-model-candidate-super-primary-alternate-and-foreign/
 
 
